@@ -18,7 +18,11 @@ Two agent skills, `review-backend` and `review-frontend`, that review a pull req
 
 ## Install
 
-Copy the skill folders into your agent's skills directory. For Claude Code:
+```bash
+npx skills add atharvwasthere/pr-review-skills
+```
+
+Or copy the folders by hand. For Claude Code:
 
 ```bash
 cp -R skills/review-backend skills/review-frontend ~/.claude/skills/
