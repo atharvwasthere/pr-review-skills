@@ -1,4 +1,4 @@
-# every-hunk
+# pr-review-with-proof
 
 Two agent skills, `review-backend` and `review-frontend`, that review a pull request for defects that would reach production. Every finding needs a place in the code, a concrete failure scenario and the rule it breaks. Nothing is posted until you say so.
 
@@ -19,7 +19,7 @@ Two agent skills, `review-backend` and `review-frontend`, that review a pull req
 ## Install
 
 ```bash
-npx skills add atharvwasthere/every-hunk
+npx skills add atharvwasthere/pr-review-with-proof
 ```
 
 Or copy the folders by hand. For Claude Code:
