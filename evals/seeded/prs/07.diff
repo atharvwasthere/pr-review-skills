@@ -1,0 +1,12 @@
+diff --git a/src/books/title.js b/src/books/title.js
+index 7deb689..abf2760 100644
+--- a/src/books/title.js
++++ b/src/books/title.js
+@@ -1,5 +1,5 @@
+-const fmt = (book) => `${book.title} (${book.year})`;
++const formatTitle = (book) => `${book.title} (${book.year})`;
+ 
+-const label = (book) => fmt(book);
++const label = (book) => formatTitle(book);
+ 
+ module.exports = { label };

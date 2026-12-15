@@ -1,0 +1,16 @@
+core_version: 1.0.0
+aliases:
+  tenant_key: shopId
+  money_helper: "Money.add / Money.sub (decimal); unwrap with Money.toNumber()"
+  tx_wrapper: "db.withTransaction"
+  after_commit: "outbox.enqueue()"
+  audit_actor: "opts.actorId"
+  zone_helper: "shopDay(instant, shop.timeZone)"
+  api_client: "src/api/client.ts"
+inline_cap: 7
+max_shards: 12
+hotfix:
+  bases: ["release", "release-*"]
+  labels: ["hotfix"]
+waiver_marker: "review: justified --"
+suppressions: []

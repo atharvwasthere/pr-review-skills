@@ -1,0 +1,16 @@
+diff --git a/src/stock/reserve.js b/src/stock/reserve.js
+index d3a68f0..ed4a6df 100644
+--- a/src/stock/reserve.js
++++ b/src/stock/reserve.js
+@@ -1,5 +1,8 @@
+ const reserve = async ({ shopId, bookId, qty }) => {
+-  const stock = await Stock.findOne({ shopId, bookId });
+-  if (!stock || stock.free < qty) throw new ConflictError('sold out');
+-  await Stock.updateOne({ _id: stock._id }, { $set: { free: stock.free - qty } });
++  if (!Number.isInteger(qty) || qty <= 0) throw new BadRequestError('qty');
++  const res = await Stock.updateOne(
++    { shopId, bookId, free: { $gte: qty } },
++    { $inc: { free: -qty } },
++  );
++  if (res.modifiedCount === 0) throw new ConflictError('sold out');
+ };

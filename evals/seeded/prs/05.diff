@@ -1,0 +1,20 @@
+diff --git a/src/orders/useOrderDiscount.ts b/src/orders/useOrderDiscount.ts
+index 9db9bb6..510754c 100644
+--- a/src/orders/useOrderDiscount.ts
++++ b/src/orders/useOrderDiscount.ts
+@@ -1,6 +1,13 @@
+-import { useState } from 'react';
++import { useEffect, useState } from 'react';
+ 
+-export const useOrderDiscount = () => {
++import { fetchTerms } from '../api/terms';
++
++export const useOrderDiscount = (customerId: string) => {
+   const [discount, setDiscount] = useState(0);
++
++  useEffect(() => {
++    fetchTerms(customerId).then((terms) => setDiscount(terms.discountPct));
++  }, [customerId]);
++
+   return { discount, setDiscount };
+ };

@@ -1,0 +1,10 @@
+diff --git a/src/orders/exportRows.js b/src/orders/exportRows.js
+index 8f1c384..5e1677b 100644
+--- a/src/orders/exportRows.js
++++ b/src/orders/exportRows.js
+@@ -1,4 +1,4 @@
+ const exportRows = (orders, user) =>
+-  orders.filter((o) => user.canOpenOrders).map((o) => [o.number, o.title]);
++  orders.filter((o) => user.canOpenOrders).map((o) => [o.number, o.title, o.total]);
+ 
+ module.exports = { exportRows };

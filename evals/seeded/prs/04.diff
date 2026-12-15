@@ -1,0 +1,17 @@
+diff --git a/src/loyalty/spend.js b/src/loyalty/spend.js
+index f053ebf..b05d596 100644
+--- a/src/loyalty/spend.js
++++ b/src/loyalty/spend.js
+@@ -1 +1,11 @@
+-module.exports = {};
++const spendPoints = async ({ tenantId, customerId, points }) => {
++  const account = await Loyalty.findOne({ tenantId, customerId });
++  if (!account || account.points < points) throw new ConflictError('not enough points');
++  await Loyalty.updateOne(
++    { _id: account._id, tenantId },
++    { $set: { points: account.points - points } },
++  );
++  return { left: account.points - points };
++};
++
++module.exports = { spendPoints };

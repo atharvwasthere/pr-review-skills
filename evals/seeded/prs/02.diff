@@ -1,0 +1,15 @@
+diff --git a/src/shows/deleteShow.js b/src/shows/deleteShow.js
+index 4ab5bd8..2d4d5e0 100644
+--- a/src/shows/deleteShow.js
++++ b/src/shows/deleteShow.js
+@@ -1,3 +1,9 @@
+ const deleteShow = async ({ tenantId, showId }) => {
+-  await Show.deleteOne({ _id: showId, tenantId });
++  await db.withTransaction(async (session) => {
++    const show = await Show.findOne({ _id: showId, tenantId }).session(session);
++    if (!show) throw new NotFoundError('show');
++    await Show.deleteOne({ _id: showId, tenantId }, { session });
++    await fileStore.remove(show.posterKeys);
++    await recountVenue({ tenantId, venueId: show.venueId, session });
++  });
+ };

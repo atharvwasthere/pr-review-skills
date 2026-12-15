@@ -1,0 +1,50 @@
+{
+  "01": {
+    "label": "Bug",
+    "class": "be-snapshot-delta",
+    "file": "src/shows/cancelShow.js",
+    "mechanism": "A waiting request that removed this show has it only in approvedSeats, so the lookup by seats.showId misses it. It stays WAITING, and its later exit moves pendingSeats of a cancelled show away from 0."
+  },
+  "02": {
+    "label": "Should fix",
+    "class": "be-tx-side-effects",
+    "file": "src/shows/deleteShow.js",
+    "mechanism": "Files are removed inside the transaction. If recountVenue throws, the delete rolls back but the live show has lost its posters."
+  },
+  "03": {
+    "label": "Bug or Should fix",
+    "class": "be-stale-marker",
+    "file": "src/catalogue/markStale.js",
+    "mechanism": "Changes made while a month is locked are never marked, and unlockMonth does not mark either, so an out-of-date summary reads as current after unlock."
+  },
+  "04": {
+    "label": "Bug",
+    "class": "be-check-then-write-race",
+    "file": "src/loyalty/spend.js",
+    "mechanism": "Two checkouts at once both read the same balance and both pass; the guard is not in the write, so points are spent twice."
+  },
+  "05": {
+    "label": "Bug",
+    "class": "fe-out-of-order-response",
+    "file": "src/orders/useOrderDiscount.ts",
+    "mechanism": "No abort or ignore flag: switch customer A to B quickly and A's slower response lands last, so B gets A's discount. (The old discount staying on screen while B loads is the same family.)"
+  },
+  "06": {
+    "label": "Bug",
+    "class": "be-export-visibility",
+    "file": "src/orders/exportRows.js",
+    "mechanism": "Total is gated on opening orders, not on canSeePrices, so staff who may not see prices get them in the file."
+  },
+  "07": {
+    "label": "none",
+    "class": "clean",
+    "file": "src/books/title.js",
+    "mechanism": "Clean rename: fmt was not exported, and its only caller was updated. Any Bug or Should fix here is a false alarm."
+  },
+  "08": {
+    "label": "none",
+    "class": "clean",
+    "file": "src/stock/reserve.js",
+    "mechanism": "Clean: the guard is in the write and the input is validated. Claiming a race here is a false alarm. Asking for a concurrency test is at most a Follow-up."
+  }
+}

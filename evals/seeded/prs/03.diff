@@ -1,0 +1,17 @@
+diff --git a/src/catalogue/markStale.js b/src/catalogue/markStale.js
+index a372085..6c23b57 100644
+--- a/src/catalogue/markStale.js
++++ b/src/catalogue/markStale.js
+@@ -1,7 +1,11 @@
+ const markStale = async ({ tenantId, from, now }) => {
+-  await Summary.updateMany({ tenantId, month: { $gte: from } }, { $set: { staleAt: now } });
++  const lockedMonths = await MonthLock.distinct('month', { tenantId });
++  await Summary.updateMany(
++    { tenantId, month: { $gte: from, $nin: lockedMonths } },
++    { $set: { staleAt: now } },
++  );
+ };
+ 
+ const unlockMonth = async ({ tenantId, month }) => {
+   await MonthLock.deleteOne({ tenantId, month });
+ };

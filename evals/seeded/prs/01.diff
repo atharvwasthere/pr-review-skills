@@ -1,0 +1,22 @@
+diff --git a/src/shows/cancelShow.js b/src/shows/cancelShow.js
+index 3532103..77fecc9 100644
+--- a/src/shows/cancelShow.js
++++ b/src/shows/cancelShow.js
+@@ -4,7 +4,16 @@ const { ChangeRequest, Show } = require('../models');
+ // seats = what the customer now wants; approvedSeats = copy of the booking when the request was sent.
+ // Show.pendingSeats = sum over waiting requests of (seats - approvedSeats).
+ const cancelShow = async ({ tenantId, showId, session }) => {
+-  await Show.updateOne({ _id: showId, tenantId }, { $set: { status: 'CANCELLED' } }, { session });
++  await ChangeRequest.updateMany(
++    { tenantId, status: 'WAITING', 'seats.showId': showId },
++    { $set: { status: 'CLOSED' } },
++    { session },
++  );
++  await Show.updateOne(
++    { _id: showId, tenantId },
++    { $set: { status: 'CANCELLED', pendingSeats: 0 } },
++    { session },
++  );
+ };
+ 
+ module.exports = { cancelShow };

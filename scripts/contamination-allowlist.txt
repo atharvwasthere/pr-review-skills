@@ -1,0 +1,8 @@
+# Generic platform/library identifiers. A hit on these is a general class, not a specific eval bug.
+toNumber        # money-helper convention, in every precision rule
+parseFloat      # JS builtin
+insertMany      # Mongoose builtin; the class is "bulk writes skip per-doc hooks / message size"
+addEventListener # DOM builtin
+formatDate      # generic helper name used in invented examples
+projectId       # generic field name in invented examples
+projectIds      # same
